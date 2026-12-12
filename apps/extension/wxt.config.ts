@@ -20,7 +20,7 @@ export default defineConfig({
   manifest: ({ browser }) => ({
     name: "__MSG_extensionName__",
     description: "__MSG_extensionDescription__",
-    default_locale: "pt_BR",
+    default_locale: "es",
     version: "0.3.1",
     permissions: ["storage"],
     host_permissions: ["https://web.whatsapp.com/*", "https://api.groq.com/*"],

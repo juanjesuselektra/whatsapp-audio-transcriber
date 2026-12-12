@@ -69,7 +69,7 @@ export async function captureVoiceAudio(
 
       if (event.data.kind === "error") {
         fail(
-          new Error(event.data.message ?? "Não foi possível capturar o áudio."),
+          new Error(event.data.message ?? "No se ha podido capturar el audio."),
         );
       }
     };
@@ -77,7 +77,7 @@ export async function captureVoiceAudio(
     window.addEventListener("message", onMessage);
     signal?.addEventListener("abort", onAbort, { once: true });
     captureTimeout = window.setTimeout(() => {
-      fail(new Error("O WhatsApp não disponibilizou o áudio a tempo."));
+      fail(new Error("WhatsApp no ha facilitado el audio a tiempo."));
     }, 12_000);
 
     postBridgeCommand("arm", requestId, { timeoutMs: 10_000 });
@@ -85,15 +85,15 @@ export async function captureVoiceAudio(
 }
 
 export async function validateCapturedAudio(blob: Blob): Promise<Blob> {
-  if (!blob.size) throw new Error("O áudio capturado está vazio.");
+  if (!blob.size) throw new Error("El audio capturado está vacío.");
   if (blob.size > MAX_AUDIO_BYTES) {
-    throw new Error("O áudio excede o limite de 25 MB.");
+    throw new Error("El audio supera el límite de 25 MB.");
   }
 
   const header = new Uint8Array(await blob.slice(0, 12).arrayBuffer());
   const mimeType = detectedAudioType(header);
   if (!mimeType) {
-    throw new Error("O WhatsApp retornou um arquivo de áudio inválido.");
+    throw new Error("WhatsApp ha devuelto un archivo de audio no válido.");
   }
   if (blob.type === mimeType) return blob;
   return new Blob([blob], { type: mimeType });

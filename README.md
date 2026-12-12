@@ -67,12 +67,12 @@ pnpm build
 
 En Chrome, activa el **Modo de desarrollador** en `chrome://extensions` y pulsa **Cargar descomprimida** para seleccionar `apps/extension/.output/chrome-mv3`.
 
-| Comando | Para qué sirve |
-| --- | --- |
-| `pnpm dev` | Desarrollar para Chrome y recompilar al detectar cambios |
-| `pnpm dev:firefox` | Desarrollar para Firefox o Zen |
-| `pnpm build:firefox` | Compilar para Firefox o Zen |
-| `pnpm check` | Ejecutar pruebas, comprobaciones de tipos, lint, formato y compilaciones |
+| Comando              | Para qué sirve                                                           |
+| -------------------- | ------------------------------------------------------------------------ |
+| `pnpm dev`           | Desarrollar para Chrome y recompilar al detectar cambios                 |
+| `pnpm dev:firefox`   | Desarrollar para Firefox o Zen                                           |
+| `pnpm build:firefox` | Compilar para Firefox o Zen                                              |
+| `pnpm check`         | Ejecutar pruebas, comprobaciones de tipos, lint, formato y compilaciones |
 
 Las compilaciones de desarrollo se guardan en `apps/extension/.output/chrome-mv3-dev` y `apps/extension/.output/firefox-mv3-dev`. Cárgalas siguiendo los mismos pasos indicados para cada navegador.
 

@@ -55,7 +55,7 @@ export default defineBackground(() => {
           contentPort,
           jobId,
           "INVALID_MESSAGE",
-          "A extensão gerou uma mensagem inválida.",
+          "No se ha podido crear un mensaje válido para la extensión.",
           false,
         );
         return;
@@ -98,7 +98,7 @@ export default defineBackground(() => {
         owner,
         command.jobId,
         "INVALID_MESSAGE",
-        "Este trabalho já existe.",
+        "Este trabajo ya existe.",
         false,
       );
       return;
@@ -108,7 +108,7 @@ export default defineBackground(() => {
         owner,
         command.jobId,
         "GROQ_RATE_LIMITED",
-        "A fila da extensão está cheia. Aguarde e tente novamente.",
+        "La cola de la extensión está llena. Espera un momento e inténtalo de nuevo.",
         true,
       );
       return;
@@ -129,7 +129,10 @@ export default defineBackground(() => {
     jobs.set(command.jobId, job);
     job.assemblyTimeout = globalThis.setTimeout(() => {
       if (jobs.get(job.id) === job && job.status === "assembling") {
-        failAssembly(job, "O envio do áudio demorou além do limite permitido.");
+        failAssembly(
+          job,
+          "El envío del audio ha superado el tiempo límite permitido.",
+        );
       }
     }, ASSEMBLY_TIMEOUT_MS);
   }
@@ -157,21 +160,22 @@ export default defineBackground(() => {
       job.status !== "assembling" ||
       command.index !== job.nextIndex
     ) {
-      if (job) failAssembly(job, "Os blocos do áudio chegaram fora de ordem.");
+      if (job)
+        failAssembly(job, "Los bloques de audio han llegado desordenados.");
       return;
     }
     let chunk: ArrayBuffer;
     try {
       chunk = base64ToBuffer(command.data);
     } catch {
-      failAssembly(job, "Um bloco do áudio está corrompido.");
+      failAssembly(job, "Un bloque de audio está dañado.");
       return;
     }
     if (
       !chunk.byteLength ||
       job.receivedBytes + chunk.byteLength > job.totalBytes
     ) {
-      failAssembly(job, "O tamanho recebido não confere com o áudio.");
+      failAssembly(job, "El tamaño recibido no coincide con el del audio.");
       return;
     }
     job.chunks.push(chunk);
@@ -196,7 +200,7 @@ export default defineBackground(() => {
       job.status !== "assembling" ||
       job.receivedBytes !== job.totalBytes
     ) {
-      if (job) failAssembly(job, "O áudio chegou incompleto.");
+      if (job) failAssembly(job, "El audio ha llegado incompleto.");
       return;
     }
     clearAssemblyTimeout(job);
@@ -252,7 +256,7 @@ export default defineBackground(() => {
       if (!settings) {
         throw new GroqProviderError(
           "API_KEY_MISSING",
-          "Configure sua API key da Groq no popup da extensão.",
+          "Configura tu API key de Groq en la ventana emergente de la extensión.",
           false,
         );
       }
@@ -364,7 +368,7 @@ async function groqStatus(): Promise<GroqStatus> {
       message:
         error instanceof GroqProviderError
           ? error.message
-          : "Não foi possível verificar a Groq.",
+          : "No se ha podido comprobar Groq.",
       transcriptionModel: GROQ_TRANSCRIPTION_MODEL,
       formattingModel: GROQ_FORMATTING_MODEL,
     };
@@ -387,7 +391,7 @@ async function configureGroq(
       message:
         error instanceof GroqProviderError
           ? error.message
-          : "Não foi possível validar essa API key.",
+          : "No se ha podido validar esta API key.",
       transcriptionModel: GROQ_TRANSCRIPTION_MODEL,
       formattingModel: GROQ_FORMATTING_MODEL,
     };
@@ -398,7 +402,7 @@ function unconfiguredStatus(): GroqStatus {
   return {
     configured: false,
     healthy: false,
-    message: "Adicione uma API key da Groq para começar.",
+    message: "Añade una API key de Groq para empezar.",
     transcriptionModel: GROQ_TRANSCRIPTION_MODEL,
     formattingModel: GROQ_FORMATTING_MODEL,
   };

@@ -121,7 +121,7 @@ describe("WhatsApp page bridge", () => {
     const html = new Blob(["<!doctype html>"], { type: "text/html" });
 
     await expect(validateCapturedAudio(html)).rejects.toThrow(
-      "arquivo de áudio inválido",
+      "WhatsApp ha devuelto un archivo de audio no válido.",
     );
   });
 

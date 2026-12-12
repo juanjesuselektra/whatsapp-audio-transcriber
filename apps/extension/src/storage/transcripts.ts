@@ -64,7 +64,9 @@ export async function putTranscript(
   };
   const recordBytes = encodedSize(record);
   if (recordBytes > MAX_CACHE_BYTES) {
-    throw new Error("A transcrição excede o espaço reservado para o cache.");
+    throw new Error(
+      "La transcripción supera el espacio reservado en la caché.",
+    );
   }
   await pruneCache({ messageKeyHash, bytes: recordBytes });
   await browser.storage.local.set({ [key]: record });

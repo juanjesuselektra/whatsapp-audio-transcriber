@@ -33,7 +33,7 @@ export default defineContentScript({
       const source = this.currentSrc || this.src;
       if (!isWhatsAppBlobSource(source)) {
         post("error", capture.requestId, {
-          message: "A mensagem não disponibilizou um áudio local válido.",
+          message: "No se ha podido acceder al audio del mensaje.",
         });
         return Promise.resolve();
       }
@@ -44,9 +44,9 @@ export default defineContentScript({
           return response.blob();
         })
         .then(async (blob) => {
-          if (!blob.size) throw new Error("O áudio recebido está vazio.");
+          if (!blob.size) throw new Error("El audio recibido está vacío.");
           if (blob.size > MAX_CAPTURE_BYTES) {
-            throw new Error("O áudio excede o limite de 25 MB.");
+            throw new Error("El audio supera el límite de 25 MB.");
           }
           // Transfer bytes instead of exposing a page-owned Blob across Firefox's Xray boundary.
           const audio = await blob.arrayBuffer();
@@ -57,7 +57,7 @@ export default defineContentScript({
             message:
               error instanceof Error
                 ? error.message
-                : "Falha ao ler o áudio do WhatsApp.",
+                : "No se ha podido leer el audio de WhatsApp.",
           });
         });
 

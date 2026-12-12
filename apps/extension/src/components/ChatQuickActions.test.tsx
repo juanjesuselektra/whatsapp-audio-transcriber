@@ -15,9 +15,11 @@ describe("sidebar action controls", () => {
         />
       </div>,
     );
-    expect(ui.getByRole("button", { name: "Arquivar conversa" })).toBeTruthy();
     expect(
-      ui.getByRole("button", { name: "Marcar como não lido" }),
+      ui.getByRole("button", { name: "Archivar conversación" }),
+    ).toBeTruthy();
+    expect(
+      ui.getByRole("button", { name: "Marcar como no leído" }),
     ).toBeTruthy();
     for (const button of ui.getAllByRole("button")) {
       fireEvent.click(button);
@@ -37,29 +39,29 @@ describe("sidebar action controls", () => {
       <ChatQuickActions readState="read" run={run} signal={signal} />,
     );
     fireEvent.mouseEnter(
-      ui.getByRole("button", { name: "Marcar como não lido" }),
+      ui.getByRole("button", { name: "Marcar como no leído" }),
     );
     await waitFor(() =>
       expect(ui.getByRole("tooltip", { hidden: true }).textContent).toBe(
-        "Marcar como não lido",
+        "Marcar como no leído",
       ),
     );
     ui.rerender(
       <ChatQuickActions readState="unread" run={run} signal={signal} />,
     );
-    const readButton = ui.getByRole("button", { name: "Marcar como lido" });
+    const readButton = ui.getByRole("button", { name: "Marcar como leído" });
     expect(ui.getByRole("tooltip", { hidden: true }).textContent).toBe(
-      "Marcar como lido",
+      "Marcar como leído",
     );
     fireEvent.scroll(document);
     await waitFor(() =>
       expect(readButton.hasAttribute("aria-describedby")).toBe(false),
     );
-    const archive = ui.getByRole("button", { name: "Arquivar conversa" });
+    const archive = ui.getByRole("button", { name: "Archivar conversación" });
     fireEvent.mouseEnter(archive);
     await waitFor(() =>
       expect(ui.getByRole("tooltip", { hidden: true }).textContent).toBe(
-        "Arquivar conversa",
+        "Archivar conversación",
       ),
     );
     expect(archive.hasAttribute("aria-describedby")).toBe(true);

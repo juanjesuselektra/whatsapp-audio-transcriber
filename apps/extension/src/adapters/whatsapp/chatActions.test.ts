@@ -217,7 +217,7 @@ describe("WhatsApp sidebar adapter", () => {
     const { click } = menu();
     await expect(
       createChatActionRunner()(chat, "archive", new AbortController().signal),
-    ).rejects.toThrow("Feche o menu");
+    ).rejects.toThrow("Cierra el menú abierto y vuelve a intentarlo.");
     expect(click).not.toHaveBeenCalled();
   });
 
@@ -230,7 +230,7 @@ describe("WhatsApp sidebar adapter", () => {
     });
     await expect(
       createChatActionRunner()(chat, "archive", new AbortController().signal),
-    ).rejects.toThrow("conversa mudou");
+    ).rejects.toThrow("La conversación ha cambiado. Inténtalo de nuevo.");
     expect(clicked).not.toHaveBeenCalled();
   });
 
@@ -243,7 +243,9 @@ describe("WhatsApp sidebar adapter", () => {
     );
     document.body.dispatchEvent(new Event("pointerdown", { bubbles: true }));
     const { click } = menu();
-    await expect(promise).rejects.toThrow("menu");
+    await expect(promise).rejects.toThrow(
+      "No se ha podido acceder al menú. Usa el menú del chat.",
+    );
     expect(click).not.toHaveBeenCalled();
     expect(document.querySelector("[data-wat-chat-menu-mask]")).toBeNull();
   });
@@ -254,14 +256,16 @@ describe("WhatsApp sidebar adapter", () => {
     const controller = new AbortController();
     const first = run(chat, "archive", controller.signal);
     await expect(run(chat, "archive", controller.signal)).rejects.toThrow(
-      "Aguarde",
+      "Espera a que termine la acción anterior.",
     );
     controller.abort();
-    await expect(first).rejects.toThrow("menu");
+    await expect(first).rejects.toThrow(
+      "No se ha podido acceder al menú. Usa el menú del chat.",
+    );
     const aborted = new AbortController();
     aborted.abort();
     await expect(run(chat, "archive", aborted.signal)).rejects.toThrow(
-      "conversa mudou",
+      "La conversación ha cambiado. Inténtalo de nuevo.",
     );
   });
 
@@ -274,7 +278,7 @@ describe("WhatsApp sidebar adapter", () => {
       new AbortController().signal,
     );
     const assertion = expect(promise).rejects.toThrow(
-      "Não foi possível acessar o menu",
+      "No se ha podido acceder al menú. Usa el menú del chat.",
     );
     await vi.advanceTimersByTimeAsync(1_500);
     await assertion;

@@ -32,7 +32,7 @@ describe("popup", () => {
     );
     expect(
       screen.getByRole("link", { name: "GitHub" }).getAttribute("href"),
-    ).toBe("https://github.com/gabrielMalonso/whatsapp-audio-transcriber");
+    ).toBe("https://github.com/juanjesuselektra/whatsapp-audio-transcriber");
 
     unmount();
   });
@@ -40,9 +40,11 @@ describe("popup", () => {
   it("shows a recoverable status when the background is unavailable", async () => {
     render(<App />);
 
-    expect(await screen.findByText("Indisponível")).toBeTruthy();
+    expect(await screen.findByText("No disponible")).toBeTruthy();
     expect(
-      screen.getByText("Não foi possível consultar o background da extensão."),
+      screen.getByText(
+        "No se ha podido consultar el proceso en segundo plano de la extensión.",
+      ),
     ).toBeTruthy();
   });
 });

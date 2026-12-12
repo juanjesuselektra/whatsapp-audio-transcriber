@@ -339,7 +339,7 @@ export function TranscriptWidget({
       setError(
         caught instanceof Error
           ? caught.message
-          : "Não foi possível iniciar a transcrição.",
+          : "No se ha podido iniciar la transcripción.",
       );
       setPhase("error");
     } finally {
@@ -364,7 +364,7 @@ export function TranscriptWidget({
         })
         .catch(() => {
           setCacheWarning(
-            "A transcrição está disponível, mas não pôde ser salva no cache.",
+            "La transcripción está disponible, pero no se ha podido guardar en la caché.",
           );
         });
       finishJob(hostMessage.jobId);
@@ -434,8 +434,8 @@ export function TranscriptWidget({
             if (phase === "idle") void requestTranscription();
             else setExpanded(true);
           }}
-          aria-label={phase === "idle" ? "Transcrever" : "Ver transcrição"}
-          title={phase === "idle" ? "Transcrever" : "Ver transcrição"}
+          aria-label={phase === "idle" ? "Transcribir" : "Ver transcripción"}
+          title={phase === "idle" ? "Transcribir" : "Ver transcripción"}
         >
           {phase === "idle" ? (
             <BotMessageSquare {...triggerIconProps} />
@@ -462,21 +462,21 @@ export function TranscriptWidget({
                   <>
                     <div className="panel-title">
                       <KeyRound {...iconProps} />
-                      Configure a Groq para começar
+                      Configura Groq para empezar
                     </div>
                     <ol className="setup-steps">
                       <li>
                         <span>1</span>
                         <div>
-                          <strong>Crie uma API key na Groq</strong>
-                          <small>Leva só um minuto.</small>
+                          <strong>Crea una API key de Groq</strong>
+                          <small>Solo te llevará un minuto.</small>
                         </div>
                       </li>
                       <li>
                         <span>2</span>
                         <div>
-                          <strong>Cole a chave no Transcritor</strong>
-                          <small>Ela fica salva apenas nesta extensão.</small>
+                          <strong>Pega la clave en Transcritor</strong>
+                          <small>Solo se guarda en esta extensión.</small>
                         </div>
                       </li>
                     </ol>
@@ -487,7 +487,7 @@ export function TranscriptWidget({
                         target="_blank"
                         rel="noreferrer"
                       >
-                        Criar chave
+                        Crear clave
                         <ExternalLink
                           size={12}
                           strokeWidth={1.8}
@@ -501,7 +501,7 @@ export function TranscriptWidget({
                           if (isTrustedUserAction(event)) void openSettings();
                         }}
                       >
-                        Configurar extensão
+                        Configurar extensión
                       </button>
                     </div>
                   </>
@@ -511,12 +511,13 @@ export function TranscriptWidget({
                   <>
                     <div className="panel-title">
                       <Info {...iconProps} />
-                      Antes da primeira transcrição
+                      Antes de la primera transcripción
                     </div>
                     <p className="notice-copy">
-                      O áudio será enviado diretamente à Groq. Para acessá-lo, a
-                      extensão aciona a mensagem por um instante; o WhatsApp
-                      pode marcá-la como reproduzida, mas o som é bloqueado.
+                      El audio se enviará directamente a Groq. Para acceder a
+                      él, la extensión activa el mensaje durante un instante;
+                      WhatsApp podría marcarlo como reproducido, pero el sonido
+                      se bloquea.
                     </p>
                     <div className="actions">
                       <button
@@ -524,7 +525,7 @@ export function TranscriptWidget({
                         type="button"
                         onClick={() => setPhase("idle")}
                       >
-                        Agora não
+                        Ahora no
                       </button>
                       <button
                         className="primary"
@@ -560,7 +561,7 @@ export function TranscriptWidget({
                   <>
                     <div className="panel-title error-title">
                       <TriangleAlert {...iconProps} />
-                      Não foi possível transcrever
+                      No se ha podido transcribir
                     </div>
                     <p className="error-copy">{error}</p>
                     <div className="actions">
@@ -569,7 +570,7 @@ export function TranscriptWidget({
                         type="button"
                         onClick={() => setPhase(record ? "success" : "idle")}
                       >
-                        Fechar
+                        Cerrar
                       </button>
                       <button
                         className="primary"
@@ -580,7 +581,7 @@ export function TranscriptWidget({
                           }
                         }}
                       >
-                        Tentar novamente
+                        Volver a intentarlo
                       </button>
                     </div>
                   </>
@@ -591,13 +592,13 @@ export function TranscriptWidget({
                     <div className="transcript-head">
                       <div className="panel-title">
                         <AlignLeft {...iconProps} />
-                        Transcrição
+                        Transcripción
                       </div>
                       <button
                         className="icon-button"
                         type="button"
                         onClick={() => setExpanded(false)}
-                        aria-label="Fechar transcrição"
+                        aria-label="Cerrar transcripción"
                       >
                         <X {...iconProps} />
                       </button>
@@ -629,8 +630,8 @@ export function TranscriptWidget({
                               void beginTranscription();
                             }
                           }}
-                          aria-label="Refazer"
-                          title="Refazer"
+                          aria-label="Rehacer"
+                          title="Rehacer"
                         >
                           <RefreshCw {...iconProps} />
                         </button>
@@ -663,8 +664,9 @@ function resolvePanelView(
 }
 
 function statusLabel(phase: Phase, stage: ProgressStage) {
-  if (stage === "formatting" && phase === "working") return "Formatando…";
-  return "Transcrevendo…";
+  if (stage === "formatting" && phase === "working")
+    return "Aplicando formato…";
+  return "Transcribiendo…";
 }
 
 export function isTrustedUserAction(event: {

@@ -190,11 +190,11 @@ export function createChatActionRunner(): ChatActionRunner {
     action: ChatAction,
     signal: AbortSignal,
   ): Promise<ChatActionResult> {
-    if (busy) throw new Error("Aguarde a ação anterior terminar.");
+    if (busy) throw new Error("Espera a que termine la acción anterior.");
     if (!isCurrentChat(chat) || signal.aborted)
-      throw new Error("A conversa mudou. Tente novamente.");
+      throw new Error("La conversación ha cambiado. Inténtalo de nuevo.");
     if (openMenus().length)
-      throw new Error("Feche o menu aberto e tente novamente.");
+      throw new Error("Cierra el menú abierto y vuelve a intentarlo.");
     busy = true;
     let ownedMenu: HTMLElement | null = null;
     const controller = new AbortController();
@@ -214,14 +214,12 @@ export function createChatActionRunner(): ChatActionRunner {
       ownedMenu = await menuPromise;
       mask.claim(ownedMenu);
       if (controller.signal.aborted || !isCurrentChat(chat)) {
-        throw new Error("A conversa mudou. Tente novamente.");
+        throw new Error("La conversación ha cambiado. Inténtalo de nuevo.");
       }
       const item = findItem(ownedMenu, labels[action]);
       if (!item) {
         if (findItem(ownedMenu, inverseLabels[action])) return "already-done";
-        throw new Error(
-          "Esta ação não está disponível. Use o menu da conversa.",
-        );
+        throw new Error("La acción no está disponible. Usa el menú del chat.");
       }
       item.click();
       // This confirms DOM dispatch, not server-side completion. WhatsApp owns
@@ -257,7 +255,7 @@ function waitForMenu(signal: AbortSignal): Promise<HTMLElement> {
       if (menu) resolve(menu);
       else
         reject(
-          new Error("Não foi possível acessar o menu. Use o menu da conversa."),
+          new Error("No se ha podido acceder al menú. Usa el menú del chat."),
         );
     }
     function cancel(): void {

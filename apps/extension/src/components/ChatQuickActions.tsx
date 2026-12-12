@@ -37,22 +37,22 @@ const readButtons: Record<ChatReadState, ActionButton> = {
   read: {
     id: "read",
     action: "mark-unread",
-    label: "Marcar como não lido",
+    label: "Marcar como no leído",
     icon: Mail,
   },
   unread: {
     id: "read",
     action: "mark-read",
-    label: "Marcar como lido",
+    label: "Marcar como leído",
     icon: MailOpen,
   },
 };
 const archiveButton: ActionButton = {
   id: "archive",
   action: "archive",
-  label: "Arquivar conversa",
+  label: "Archivar conversación",
   icon: Archive,
-  text: "Arquivar",
+  text: "Archivar",
 };
 
 const TOOLTIP_OPEN_DELAY_MS = 150;
@@ -60,9 +60,9 @@ const TOOLTIP_WARM_WINDOW_MS = 400;
 const FEEDBACK_DURATION_MS = 5_000;
 
 const alreadyDone: Record<ChatAction, string> = {
-  archive: "Esta conversa já está arquivada.",
-  "mark-unread": "Esta conversa já está marcada como não lida.",
-  "mark-read": "Esta conversa já está marcada como lida.",
+  archive: "Esta conversación ya está archivada.",
+  "mark-unread": "Esta conversación ya está marcada como no leída.",
+  "mark-read": "Esta conversación ya está marcada como leída.",
 };
 
 // Shared across rows, matching the sidebar tooltip provider’s warm window.
@@ -176,7 +176,7 @@ export function ChatQuickActions({
         setFeedback(
           error instanceof Error
             ? error.message
-            : "Use o menu da conversa para tentar novamente.",
+            : "Usa el menú del chat para volver a intentarlo.",
         );
     } finally {
       if (!signal.aborted) setPending(false);
@@ -188,7 +188,7 @@ export function ChatQuickActions({
       className="wat-chat-actions"
       ref={actions}
       role="group"
-      aria-label="Ações da conversa"
+      aria-label="Acciones del chat"
       aria-busy={pending}
       onPointerDown={(event) => event.stopPropagation()}
       onMouseDown={(event) => event.stopPropagation()}

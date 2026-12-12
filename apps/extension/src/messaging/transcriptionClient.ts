@@ -21,13 +21,13 @@ export class TranscriptionClient {
     if (!audio.size || audio.size > MAX_AUDIO_BYTES) {
       throw new Error(
         audio.size > MAX_AUDIO_BYTES
-          ? "O áudio excede o limite de 25 MB."
-          : "O áudio capturado está vazio.",
+          ? "El audio supera el límite de 25 MB."
+          : "El audio capturado está vacío.",
       );
     }
     const mimeType = AudioMimeTypeSchema.safeParse(audio.type || "audio/ogg");
     if (!mimeType.success) {
-      throw new Error("O formato do áudio capturado não é compatível.");
+      throw new Error("El formato del audio capturado no es compatible.");
     }
 
     const jobId = crypto.randomUUID();
@@ -66,8 +66,8 @@ export class TranscriptionClient {
           jobId,
           code: "AUDIO_UNSUPPORTED",
           message: detail
-            ? `Não foi possível preparar o áudio: ${detail}`
-            : "Não foi possível preparar o áudio.",
+            ? `No se ha podido preparar el audio: ${detail}`
+            : "No se ha podido preparar el audio.",
           retryable: true,
         });
       },
@@ -164,7 +164,7 @@ export class TranscriptionClient {
           type: "job.error",
           jobId,
           code: "WORKER_DISCONNECTED",
-          message: "A conexão interna da extensão foi encerrada.",
+          message: "Se ha interrumpido la conexión interna de la extensión.",
           retryable: true,
         });
       }

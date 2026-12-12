@@ -92,7 +92,7 @@ describe("transcription client", () => {
       expect(onMessage).toHaveBeenCalledWith(
         expect.objectContaining({
           type: "job.error",
-          message: "Não foi possível preparar o áudio: Cross-context failure",
+          message: "No se ha podido preparar el audio: Cross-context failure",
         }),
       ),
     );

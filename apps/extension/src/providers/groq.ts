@@ -74,7 +74,7 @@ export class GroqProvider implements TranscriptionProvider {
     if (!parsed.success) {
       throw new GroqProviderError(
         "NETWORK_ERROR",
-        "A Groq respondeu em um formato inesperado.",
+        "Groq ha respondido con un formato inesperado.",
         true,
       );
     }
@@ -86,8 +86,8 @@ export class GroqProvider implements TranscriptionProvider {
       configured: true,
       healthy: modelsAvailable,
       message: modelsAvailable
-        ? "Chave válida e modelos disponíveis."
-        : "A chave é válida, mas um dos modelos não está disponível neste projeto.",
+        ? "Clave válida y modelos disponibles."
+        : "La clave es válida, pero uno de los modelos no está disponible en este proyecto.",
       transcriptionModel: GROQ_TRANSCRIPTION_MODEL,
       formattingModel: GROQ_FORMATTING_MODEL,
     };
@@ -105,14 +105,14 @@ export class GroqProvider implements TranscriptionProvider {
     if (!rawText) {
       throw new GroqProviderError(
         "EMPTY_TRANSCRIPT",
-        "A Groq retornou uma transcrição vazia.",
+        "Groq ha devuelto una transcripción vacía.",
         false,
       );
     }
     if (rawText.length > MAX_TRANSCRIPT_CHARS) {
       throw new GroqProviderError(
         "TRANSCRIPT_TOO_LARGE",
-        "A transcrição excedeu o limite permitido.",
+        "La transcripción supera el límite permitido.",
         false,
       );
     }
@@ -158,7 +158,7 @@ export class GroqProvider implements TranscriptionProvider {
     if (!parsed.success) {
       throw new GroqProviderError(
         "GROQ_TRANSCRIPTION_FAILED",
-        "A resposta da transcrição veio em um formato inesperado.",
+        "La respuesta de la transcripción tiene un formato inesperado.",
         true,
       );
     }
@@ -199,7 +199,7 @@ export class GroqProvider implements TranscriptionProvider {
     if (!chat.success) {
       throw new GroqProviderError(
         "GROQ_FORMATTING_FAILED",
-        "A resposta da formatação veio em um formato inesperado.",
+        "La respuesta del formato tiene un formato inesperado.",
         true,
       );
     }
@@ -209,7 +209,7 @@ export class GroqProvider implements TranscriptionProvider {
     if (!text) {
       throw new GroqProviderError(
         "GROQ_FORMATTING_FAILED",
-        "O GPT-OSS não devolveu o texto formatado.",
+        "GPT-OSS no ha devuelto el texto con formato.",
         true,
       );
     }
@@ -237,15 +237,15 @@ export class GroqProvider implements TranscriptionProvider {
       if (init.signal?.aborted) {
         throw new GroqProviderError(
           "CANCELLED",
-          "A transcrição foi cancelada.",
+          "La transcripción se ha cancelado.",
           false,
         );
       }
       throw new GroqProviderError(
         "NETWORK_ERROR",
         error instanceof Error
-          ? `Não foi possível acessar a Groq: ${error.message}`
-          : "Não foi possível acessar a Groq.",
+          ? `No se ha podido acceder a Groq: ${error.message}`
+          : "No se ha podido acceder a Groq.",
         true,
       );
     }
@@ -262,21 +262,21 @@ async function apiError(
   if (response.status === 401 || response.status === 403) {
     return new GroqProviderError(
       "GROQ_AUTH_FAILED",
-      "A API key da Groq é inválida ou não tem acesso aos modelos.",
+      "La API key de Groq no es válida o no tiene acceso a los modelos.",
       false,
     );
   }
   if (response.status === 429) {
     return new GroqProviderError(
       "GROQ_RATE_LIMITED",
-      "O limite da Groq foi atingido. Aguarde um pouco e tente novamente.",
+      "El límite de Groq se ha alcanzado. Espera un momento e inténtalo de nuevo.",
       true,
     );
   }
   if (response.status === 413) {
     return new GroqProviderError(
       "AUDIO_TOO_LARGE",
-      "O áudio excede o limite aceito pela Groq.",
+      "El audio supera el límite aceptado por Groq.",
       false,
     );
   }
@@ -289,8 +289,8 @@ async function apiError(
   return new GroqProviderError(
     code,
     detail
-      ? `A Groq recusou a solicitação: ${detail}`
-      : "A Groq recusou a solicitação.",
+      ? `Groq ha rechazado la solicitud: ${detail}`
+      : "Groq ha rechazado la solicitud.",
     response.status >= 500,
   );
 }

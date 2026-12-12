@@ -35,12 +35,12 @@ const iconSm = { "aria-hidden": true, size: 14, strokeWidth: 1.75 } as const;
 const CHROME_WEB_STORE_URL =
   "https://chromewebstore.google.com/detail/transcri%C3%A7%C3%A3o-de-%C3%A1udios-do/dnfdcckllipjhijlddogocihdabnbblp";
 const GITHUB_URL =
-  "https://github.com/gabrielMalonso/whatsapp-audio-transcriber";
+  "https://github.com/juanjesuselektra/whatsapp-audio-transcriber";
 
 export function App() {
   const [health, setHealth] = useState<Health>("checking");
   const [loaded, setLoaded] = useState(false);
-  const [detail, setDetail] = useState("Verificando a conexão com a Groq…");
+  const [detail, setDetail] = useState("Comprobando la conexión con Groq…");
   const [editing, setEditing] = useState(false);
   const [apiKey, setApiKey] = useState("");
   const [showKey, setShowKey] = useState(false);
@@ -91,7 +91,9 @@ export function App() {
     } else {
       setLoaded(true);
       setHealth("unavailable");
-      setDetail("Não foi possível consultar o background da extensão.");
+      setDetail(
+        "No se ha podido consultar el proceso en segundo plano de la extensión.",
+      );
     }
   }, []);
 
@@ -102,7 +104,7 @@ export function App() {
   const saveKey = async (event: React.FormEvent) => {
     event.preventDefault();
     if (apiKey.trim().length < 20) {
-      setFormError("Cole uma API key válida da Groq.");
+      setFormError("Introduce una API key válida de Groq.");
       return;
     }
     setSaving(true);
@@ -123,14 +125,19 @@ export function App() {
       setEditing(false);
       applyStatus(response);
     } catch {
-      setFormError("Não foi possível salvar a chave. Tente novamente.");
+      setFormError("No se ha podido guardar la clave. Inténtalo de nuevo.");
     } finally {
       setSaving(false);
     }
   };
 
   const removeKey = async () => {
-    if (!window.confirm("Remover a API key salva nesta extensão?")) return;
+    if (
+      !window.confirm(
+        "¿Quieres eliminar la API key guardada en esta extensión?",
+      )
+    )
+      return;
     setOperationError("");
     try {
       const response = await browser.runtime.sendMessage<
@@ -141,19 +148,22 @@ export function App() {
       setEditing(true);
       applyStatus(response);
     } catch {
-      setOperationError("Não foi possível remover a API key.");
+      setOperationError("No se ha podido eliminar la API key.");
     }
   };
 
   const clearCache = async () => {
-    if (!window.confirm("Apagar todas as transcrições salvas?")) return;
+    if (!window.confirm("¿Quieres borrar todas las transcripciones guardadas?"))
+      return;
     setOperationError("");
     try {
       await clearTranscriptCache();
       setCount(0);
       setBytes(0);
     } catch {
-      setOperationError("Não foi possível limpar as transcrições salvas.");
+      setOperationError(
+        "No se han podido borrar las transcripciones guardadas.",
+      );
     }
   };
 
@@ -167,7 +177,7 @@ export function App() {
           ? formatting
           : current,
       );
-      setOperationError("Não foi possível salvar as opções de formatação.");
+      setOperationError("No se han podido guardar las opciones de formato.");
     });
   };
 
@@ -199,8 +209,8 @@ export function App() {
           type="button"
           className="icon-action"
           onClick={() => void refresh()}
-          aria-label="Verificar novamente"
-          title="Verificar novamente"
+          aria-label="Comprobar de nuevo"
+          title="Comprobar de nuevo"
         >
           <RefreshCw
             {...iconSm}
@@ -211,13 +221,13 @@ export function App() {
 
       <section
         className="pipeline reveal"
-        aria-label="Pipeline de transcrição"
+        aria-label="Flujo de transcripción"
         style={{ "--d": "110ms" } as React.CSSProperties}
       >
         <div className="pipeline-step">
           <span className="step-index">1</span>
           <div>
-            <strong>Transcrever</strong>
+            <strong>Transcribir</strong>
             <small>Whisper Large v3 Turbo</small>
           </div>
         </div>
@@ -225,7 +235,7 @@ export function App() {
         <div className="pipeline-step">
           <span className="step-index">2</span>
           <div>
-            <strong>Formatar</strong>
+            <strong>Aplicar formato</strong>
             <small>GPT-OSS 20B</small>
           </div>
         </div>
@@ -237,11 +247,11 @@ export function App() {
         style={{ "--d": "150ms" } as React.CSSProperties}
       >
         <div className="formatting-heading">
-          <h2 id="formatting-title">Formatação</h2>
+          <h2 id="formatting-title">Formato</h2>
         </div>
 
         {!formattingLoaded ? (
-          <div className="formatting-loading" aria-label="Carregando ajustes">
+          <div className="formatting-loading" aria-label="Cargando opciones">
             <span />
             <span />
             <span />
@@ -250,10 +260,14 @@ export function App() {
           <>
             <div className="tone-block">
               <div className="setting-label">
-                <strong>Tom</strong>
+                <strong>Tono</strong>
                 <span>{toneDescription(formatting.tone)}</span>
               </div>
-              <div className="tone-selector" role="radiogroup" aria-label="Tom">
+              <div
+                className="tone-selector"
+                role="radiogroup"
+                aria-label="Tono"
+              >
                 {(["colloquial", "natural", "formal"] as const).map((tone) => (
                   <button
                     key={tone}
@@ -273,28 +287,28 @@ export function App() {
 
             <div className="formatting-options">
               <FormattingToggle
-                label="Parágrafos"
-                detail="Separa ideias em blocos curtos"
+                label="Párrafos"
+                detail="Separa las ideas en bloques breves"
                 checked={formatting.addParagraphs}
                 onChange={(addParagraphs) =>
                   updateFormatting({ addParagraphs })
                 }
               />
               <FormattingToggle
-                label="Datas"
-                detail="Formata como DD/MM"
+                label="Fechas"
+                detail="Da formato DD/MM"
                 checked={formatting.formatDates}
                 onChange={(formatDates) => updateFormatting({ formatDates })}
               />
               <FormattingToggle
                 label="Horas"
-                detail="Formata como HH:MMh"
+                detail="Da formato HH:MM"
                 checked={formatting.formatTimes}
                 onChange={(formatTimes) => updateFormatting({ formatTimes })}
               />
               <FormattingToggle
                 label="Listas"
-                detail="Cria marcadores ao enumerar itens"
+                detail="Crea viñetas al enumerar elementos"
                 checked={formatting.formatLists}
                 onChange={(formatLists) => updateFormatting({ formatLists })}
               />
@@ -308,7 +322,7 @@ export function App() {
         style={{ "--d": "210ms" } as React.CSSProperties}
       >
         {!loaded ? (
-          <div className="key-loading" aria-label="Carregando configuração">
+          <div className="key-loading" aria-label="Cargando configuración">
             <span />
             <span />
           </div>
@@ -318,8 +332,10 @@ export function App() {
               <div className="form-title">
                 <KeyRound {...iconSm} />
                 <div>
-                  <strong>API key da Groq</strong>
-                  <span>Salva só no armazenamento da extensão.</span>
+                  <strong>API key de Groq</strong>
+                  <span>
+                    Guardada solo en el almacenamiento de la extensión.
+                  </span>
                 </div>
               </div>
               <a
@@ -328,12 +344,12 @@ export function App() {
                 rel="noreferrer"
                 className="text-link"
               >
-                Criar
+                Crear
                 <ExternalLink size={12} strokeWidth={1.8} aria-hidden="true" />
               </a>
             </div>
             <label>
-              <span className="sr-only">API key da Groq</span>
+              <span className="sr-only">API key de Groq</span>
               <input
                 type={showKey ? "text" : "password"}
                 value={apiKey}
@@ -347,7 +363,7 @@ export function App() {
                 type="button"
                 className="icon-action inset"
                 onClick={() => setShowKey((value) => !value)}
-                aria-label={showKey ? "Ocultar chave" : "Mostrar chave"}
+                aria-label={showKey ? "Ocultar API key" : "Mostrar API key"}
                 title={showKey ? "Ocultar" : "Mostrar"}
               >
                 {showKey ? <EyeOff {...iconSm} /> : <Eye {...iconSm} />}
@@ -365,7 +381,7 @@ export function App() {
                 </button>
               )}
               <button className="primary" type="submit" disabled={saving}>
-                {saving ? "Testando…" : "Salvar e testar"}
+                {saving ? "Probando…" : "Guardar y probar"}
               </button>
             </div>
           </form>
@@ -373,7 +389,7 @@ export function App() {
           <div className="key-row">
             <div className="key-meta">
               <KeyRound {...iconSm} />
-              <span>Chave configurada</span>
+              <span>Clave configurada</span>
             </div>
             <div className="row-actions">
               <button
@@ -381,14 +397,14 @@ export function App() {
                 className="text-action"
                 onClick={() => setEditing(true)}
               >
-                Trocar
+                Cambiar
               </button>
               <button
                 type="button"
                 className="icon-action danger"
                 onClick={() => void removeKey()}
-                aria-label="Remover chave"
-                title="Remover"
+                aria-label="Eliminar clave"
+                title="Eliminar"
               >
                 <Trash2 {...iconSm} />
               </button>
@@ -402,7 +418,7 @@ export function App() {
         style={{ "--d": "250ms" } as React.CSSProperties}
       >
         <div className="cache-meta">
-          <span>Transcrições salvas</span>
+          <span>Transcripciones guardadas</span>
           <div className="cache-stats">
             <strong>{count}</strong>
             <small>{formatBytes(bytes)}</small>
@@ -413,8 +429,8 @@ export function App() {
           className="icon-action"
           onClick={() => void clearCache()}
           disabled={!count}
-          aria-label="Limpar transcrições"
-          title="Limpar"
+          aria-label="Eliminar transcripciones"
+          title="Eliminar"
         >
           <Trash2 {...iconSm} />
         </button>
@@ -430,7 +446,7 @@ export function App() {
         className="reveal"
         style={{ "--d": "300ms" } as React.CSSProperties}
       >
-        <nav aria-label="Links do projeto">
+        <nav aria-label="Enlaces del proyecto">
           <a href={CHROME_WEB_STORE_URL} target="_blank" rel="noreferrer">
             Chrome Web Store
           </a>
@@ -444,7 +460,7 @@ export function App() {
             target="_blank"
             rel="noreferrer"
           >
-            Privacidade
+            Privacidad
           </a>
         </nav>
         <span>v{browser.runtime.getManifest().version}</span>
@@ -484,10 +500,10 @@ function FormattingToggle({
 }
 
 function healthTitle(health: Health) {
-  if (health === "ready") return "Pronto";
-  if (health === "checking") return "Verificando…";
-  if (health === "unconfigured") return "Configure a chave";
-  return "Indisponível";
+  if (health === "ready") return "Listo";
+  if (health === "checking") return "Comprobando…";
+  if (health === "unconfigured") return "Configura la clave";
+  return "No disponible";
 }
 
 function toneLabel(tone: FormattingTone) {
@@ -497,9 +513,10 @@ function toneLabel(tone: FormattingTone) {
 }
 
 function toneDescription(tone: FormattingTone) {
-  if (tone === "colloquial") return "Preserva gírias e informalidade";
-  if (tone === "formal") return "Produz um texto escrito mais limpo";
-  return "Remove vícios de fala e mantém leveza";
+  if (tone === "colloquial")
+    return "Conserva las expresiones coloquiales y el tono informal";
+  if (tone === "formal") return "Redacta un texto más cuidado";
+  return "Elimina muletillas y mantiene un tono cercano";
 }
 
 function formatBytes(bytes: number) {
