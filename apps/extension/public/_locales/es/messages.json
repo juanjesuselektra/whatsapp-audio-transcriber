@@ -4,7 +4,7 @@
     "description": "Nombre de la extensión que se muestra en Chrome y Chrome Web Store."
   },
   "extensionDescription": {
-    "message": "Transcribe mensajes de voz de WhatsApp Web con Whisper y formato inteligente. De código abierto, sin anuncios ni servidor intermediario.",
+    "message": "Transcribe audios de WhatsApp Web con Whisper y formato inteligente. Código abierto, sin anuncios ni servidor intermediario.",
     "description": "Resumen que se muestra en el gestor de extensiones y en los resultados de Chrome Web Store."
   },
   "extensionActionTitle": {
